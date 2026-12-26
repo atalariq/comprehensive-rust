@@ -90,3 +90,66 @@ dirinya sendiri; **symmetric** berarti arah perbandingan tidak mengubah
 kesetaraan; **transitive** berarti kesetaraan berantai tetap berlaku. Istilah
 tersebut tetap dipertahankan agar pembaca dapat mencocokkannya dengan
 dokumentasi trait.
+
+## Tambahan kursus lanjutan dan Unsafe — 2026-12-27
+
+Keputusan ini berlaku untuk seluruh katalog, termasuk
+[Everyday Unsafe](src/everyday-unsafe/day1-morning/00-welcome.md),
+[Unsafe Deep Dive](src/unsafe-deep-dive/welcome.md), dan kursus lanjutan lain.
+Sebelumnya, sebagian kursus lanjutan memakai padanan yang berbeda dari Rust
+Fundamentals.
+
+| Istilah / konteks                 | Bentuk yang dipakai                                                                  | Bentuk yang dihindari                         |
+| --------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| students / kursus                 | peserta                                                                              | siswa                                         |
+| caller, callee / fungsi           | caller, callee                                                                       | pemanggil                                     |
+| compile time, runtime             | compile time, runtime                                                                | waktu kompilasi                               |
+| memory safety                     | memory safety                                                                        | keamanan memori                               |
+| module                            | module                                                                               | modul                                         |
+| file, directory / prosa           | berkas, direktori                                                                    | file                                          |
+| safe / Rust                       | safe untuk makna bahasa Rust (kode safe, fungsi safe); aman untuk makna sehari-hari  | aman untuk kode yang tidak memakai `unsafe`   |
+| precondition                      | prasyarat                                                                            | precondition                                  |
+| contract                          | kontrak                                                                              | perjanjian                                    |
+| soundness                         | soundness                                                                            | kebenaran program secara umum                 |
+| at fault                          | yang salah; pihak yang bertanggung jawab atas kesalahan                              | bersalah dalam makna hukum                    |
+| invariant                         | invariant                                                                            | nilai yang tidak pernah berubah               |
+| aligned, misaligned               | aligned, misaligned                                                                  | selaras, rata                                 |
+| initialized, uninitialized        | sudah diinisialisasi, belum diinisialisasi                                           | byte bernilai nol                             |
+| valid for reads / writes          | valid untuk dibaca / ditulis; bentuk Inggris dipakai saat mengutip dokumentasi `std` | sekadar tidak null                            |
+| in bounds, out of bounds          | di dalam batas, di luar batas                                                        | in-bounds                                     |
+| bit pattern                       | pola bit                                                                             | nilai                                         |
+| provenance                        | provenance: asal pointer yang menentukan memori mana yang boleh diakses              | alamat pointer                                |
+| niche                             | niche: pola bit tidak valid yang dapat dipakai compiler untuk hal lain               | ceruk                                         |
+| padding                           | padding: byte pengisi di antara atau setelah field                                   | byte bernilai nol                             |
+| aliasing, alias                   | aliasing; memiliki alias                                                             | salinan nilai                                 |
+| leak                              | leak (nomina), mengalami leak (verba)                                                | bug memory safety                             |
+| use after free, double free, dst. | use after free, double free, double drop, data race                                  | padanan harfiah                               |
+| homework, paperwork / `unsafe`    | pekerjaan rumah, urusan administrasi (metafora sumber)                               | PR, karena rancu dengan pull request          |
+| hostile caller                    | caller yang berniat buruk                                                            | caller yang bermusuhan                        |
+| variant / enum                    | variant; “varian” hanya untuk makna umum                                             | varian untuk variant enum                     |
+| expression                        | ekspresi; nama fragment specifier `expr` tidak diubah                                | expression di prosa                           |
+| wrapper                           | wrapper                                                                              | pembungkus                                    |
+| concurrency, concurrent           | konkurensi, konkuren                                                                 | concurrency di prosa                          |
+| collection, tool                  | koleksi, alat                                                                        | collection, tool di prosa; “garbage collection” tetap |
+| misuse, bypass / skip             | dipakai dengan cara yang salah; menghindari / tidak melakukan                        | disalahgunakan; “melewati” untuk pemeriksaan  |
+
+### Kata ganti untuk _we_
+
+- **kita** dipakai jika pembaca ikut serta: menelusuri kode, menyimpulkan, atau
+  mengerjakan contoh bersama.
+- **kami** hanya untuk penulis atau pengajar, tanpa pembaca.
+- Kata ganti boleh dihilangkan jika kalimatnya lebih alami tanpanya.
+
+### Label catatan pengajar di Everyday Unsafe
+
+| Sumber                       | Terjemahan                             |
+| ---------------------------- | -------------------------------------- |
+| Goal / Arc                   | Tujuan / Alur                          |
+| Point                        | Inti                                   |
+| Walk through first           | Telusuri dulu                          |
+| Question / Answer            | Pertanyaan / Jawaban                   |
+| Answer is on the next slide  | Jawabannya ada di slide berikutnya     |
+| Opens with / Bridge to next  | Pembuka / Jembatan ke bagian berikutnya |
+| Skip if behind               | Lewati jika waktu terbatas             |
+| Ask / Expected answer        | Tanyakan / Jawaban yang diharapkan     |
+| Usual (wrong) answer         | Jawaban (keliru) yang umum             |
