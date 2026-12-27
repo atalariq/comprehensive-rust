@@ -32,12 +32,21 @@ cp -R translation-supplements/id/. "$destination/site/id/supplements/"
 # download usable and identify its language instead of publishing a broken link.
 python3 - "$destination/site" <<'PY'
 from pathlib import Path
+import re
 import sys
 root = Path(sys.argv[1])
+# The upstream CI badge says nothing about this build, yet shows "failing" on
+# our home page whenever google/comprehensive-rust's own workflow fails.
+ci_badge = re.compile(
+    r'<a href="[^"]*"><img src="https://img\.shields\.io/github/actions/'
+    r'workflow/status/google/[^>]*></a>\s*')
 for p in root.rglob('*.html'):
     content = p.read_text()
     content = content.replace('href="comprehensive-rust.pdf"',
         'href="https://google.github.io/comprehensive-rust/comprehensive-rust.pdf" hreflang="en"')
+    if p.is_relative_to(root / 'id'):
+        content = ci_badge.sub('', content)
+        assert 'workflow/status/google/' not in content, p
     p.write_text(content)
 (root / 'index.html').write_text('''<!doctype html>
 <html lang="id"><head><meta charset="utf-8">

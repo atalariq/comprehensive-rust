@@ -13,7 +13,7 @@ Pembaruan 2026-12-27 menyinkronkan sumber dari `baf25efd` ke `b1e42e52`, menerje
 - Sebanyak 1.158 HTML dibandingkan; seluruh 1.910 block `pre` dan multiset literal inline code identik. Urutan inline code boleh mengikuti tata bahasa Indonesia setelah review makna.
 - Sebanyak 9.140 tautan lokal lulus pada mount proyek sebenarnya `/comprehensive-rust/`, mencakup tautan lintas locale, anchor, dan ZIP latihan.
 - Contoh halaman diperiksa di Chromium pada lebar 1280 px dan 390 px; tidak ada halaman yang melebar horizontal.
-- ZIP latihan dibuat untuk kedua locale. PDF Indonesia tidak dibuat; tautan PDF secara eksplisit mengarah ke PDF sumber Inggris.
+- ZIP latihan dibuat untuk kedua locale. PDF Indonesia tidak dibuat; tautan PDF secara eksplisit mengarah ke PDF sumber Inggris. Badge CI upstream dihapus dari beranda Indonesia karena tidak menggambarkan build situs ini.
 - Picker bahasa hanya menawarkan locale Inggris dan Indonesia yang diterbitkan oleh fork ini.
 
 ## Kejanggalan di materi sumber
